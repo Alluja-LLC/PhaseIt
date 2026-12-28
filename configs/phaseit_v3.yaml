@@ -1,0 +1,50 @@
+experiment: phaseit_v3
+seed: 42
+manifest: data/manifest_v3.jsonl
+cache_dir: cache/features
+runs_dir: runs
+
+model:
+  head_mode: phaseit
+  in_channels: 2
+  n_mels: 128
+  d_local: 192
+  d_global: 256
+  local_layers: 6
+  global_layers: 6
+  global_heads: 8
+  dropout: 0.15
+
+loss:
+  w_phase_beat: 1.0
+  w_phase_bar: 1.25
+  w_phase_phrase: 0.55
+  w_harmonic: 0.14
+  w_kinematic: 0.40
+  w_tempo: 0.50
+  w_anchor: 0.45
+  w_elasticity: 0.30
+  w_cue: 0.20
+  w_aux_bce: 0.50
+
+data:
+  fps: 50
+  sample_rate: 22050
+  crop_curriculum_epochs: 12
+  crop_seconds: 60.0
+  max_full_seconds: 360.0
+  synth_prob: 0.30
+  spec_augment: true
+
+train:
+  epochs: 20
+  batch_size: 4
+  grad_accum: 2
+  lr: 1.0e-3
+  min_lr: 2.0e-5
+  weight_decay: 1.0e-2
+  warmup_epochs: 2
+  grad_clip: 1.0
+  ema_decay: 0.992
+  num_workers: 0
+  eval_every: 2

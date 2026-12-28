@@ -1,0 +1,59 @@
+experiment: phaseit_v35_ft
+seed: 1337
+manifest: data/manifest_v4.jsonl
+cache_dir: cache/features
+runs_dir: runs
+
+model:
+  head_mode: phaseit
+  in_channels: 2
+  n_mels: 128
+  d_local: 256
+  d_global: 384
+  local_layers: 8
+  global_layers: 8
+  global_heads: 8
+  dropout: 0.15
+  use_meter_head: true
+  num_meter_classes: 7
+
+loss:
+  w_phase_beat: 1.0
+  w_phase_bar: 1.35
+  w_phase_phrase: 0.55
+  w_harmonic: 0.14
+  w_kinematic: 0.40
+  w_tempo: 0.50
+  w_anchor: 0.45
+  w_elasticity: 0.30
+  w_cue: 0.20
+  w_aux_bce: 0.50
+  w_meter: 0.55
+  adaptive_phase_max_ms: 12.0
+
+data:
+  fps: 50
+  sample_rate: 22050
+  crop_curriculum_epochs: 0
+  crop_seconds: 60.0
+  max_full_seconds: 360.0
+  synth_prob: 0.28
+  spec_augment: true
+  ballroom_repeat: 2
+  odd_meter_repeat: 3
+  dynamic_dj_repeat: 2
+
+train:
+  epochs: 8
+  batch_size: 4
+  grad_accum: 2
+  lr: 1.5e-4
+  min_lr: 1.0e-5
+  weight_decay: 1.0e-2
+  warmup_epochs: 1
+  grad_clip: 1.0
+  ema_decay: 0.990
+  num_workers: 0
+  eval_every: 1
+  save_every_eval: true
+  early_stop_patience: 3

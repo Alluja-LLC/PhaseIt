@@ -1,0 +1,44 @@
+experiment: bce_ablation
+seed: 42
+manifest: data/manifest.jsonl
+cache_dir: cache/features
+runs_dir: runs
+
+model:
+  head_mode: bce_ablation
+  in_channels: 2
+  n_mels: 128
+  d_local: 192
+  d_global: 256
+  local_layers: 6
+  global_layers: 6
+  global_heads: 8
+  dropout: 0.15
+
+loss:
+  tolerance_frames: 2
+  pos_weight_beat: 12.0
+  pos_weight_downbeat: 36.0
+  w_downbeat: 1.0
+
+data:
+  fps: 50
+  sample_rate: 22050
+  crop_curriculum_epochs: 15
+  crop_seconds: 90.0
+  max_full_seconds: 480.0
+  synth_prob: 0.45
+  spec_augment: true
+
+train:
+  epochs: 60
+  batch_size: 4
+  grad_accum: 2
+  lr: 6.0e-4
+  min_lr: 1.0e-5
+  weight_decay: 1.0e-2
+  warmup_epochs: 3
+  grad_clip: 1.0
+  ema_decay: 0.995
+  num_workers: 2
+  eval_every: 1
