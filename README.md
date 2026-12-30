@@ -2,7 +2,7 @@
 
 Whole-song continuous multi-scale phase-field & neural DJ beat-grid analysis by **Alluja**.
 
-- **Pretrained weights & ONNX (`v1.0.0`, Apache-2.0):** [huggingface.co/Alluja-LLC/PhaseIt](https://huggingface.co/Alluja-LLC/PhaseIt)
+- **Pretrained weights & ONNX (`v1.0.0`, Apache-2.0):** [huggingface.co/alluja/PhaseIt](https://huggingface.co/alluja/PhaseIt)
 - **License:** [Apache-2.0](LICENSE)
 
 ## Quickstart
